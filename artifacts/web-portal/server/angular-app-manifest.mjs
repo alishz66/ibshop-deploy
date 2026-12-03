@@ -185,8 +185,8 @@ export default {
 ],
   entryPointToBrowserMapping: undefined,
   assets: {
-    'index.csr.html': {size: 21862, hash: 'd73a4aa5f371bed4480aa7e262c2b93321972ec0a50f1511dc32a610b23ba3f2', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
-    'index.server.html': {size: 1495, hash: '44db9e5fb68f02890e485ca1a93729ddeb27293782406be2c90fa2bbc0c9021c', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
-    'styles-JW6FHRB3.css': {size: 253206, hash: 'mjMToCESDjk', text: () => import('./assets-chunks/styles-JW6FHRB3_css.mjs').then(m => m.default)}
+    'index.csr.html': {size: 22151, hash: '90b5e4ea12975356f37ebb72f3e75f297ec1457644aa23b13155fa897427efdd', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
+    'index.server.html': {size: 1546, hash: 'de5cbccff3924b12fff1779cd32f304b3357f5f84a8b630e104ae0195946f4a8', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
+    'styles-N542FL2X.css': {size: 262530, hash: 'FY+mHAG3ff0', text: () => import('./assets-chunks/styles-N542FL2X_css.mjs').then(m => m.default)}
   },
 };

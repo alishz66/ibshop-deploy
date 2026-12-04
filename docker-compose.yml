@@ -49,7 +49,7 @@ services:
   # 3. Backend API (.NET 10 Modular Monolith: CMS + Cart)
   # ===========================================================================
   cms-api:
-    image: ghcr.io/alishz66/ibshop-deploy/cms-api:${API_VERSION:-v0.1.16-20261126.1}
+    image: ghcr.io/alishz66/ibshop-deploy/cms-api:${API_VERSION:-v0.1.19-20261204.1}
     container_name: ibshop-cms-api
     restart: unless-stopped
     depends_on:
@@ -61,8 +61,8 @@ services:
       ASPNETCORE_ENVIRONMENT: "Production"
       ASPNETCORE_URLS: "http://+:8080"
       TZ: "Asia/Tehran"
-      IBSHOP_VERSION: "${API_VERSION:-v0.1.16-20261126.1}"
-      IBSHOP_RELEASE_DATE: "${IBSHOP_RELEASE_DATE:-2026-11-09}"
+      IBSHOP_VERSION: "${API_VERSION:-v0.1.19-20261204.1}"
+      IBSHOP_RELEASE_DATE: "${IBSHOP_RELEASE_DATE:-2026-12-04}"
       ConnectionStrings__Database: "${DB_CONNECTION_STRING:-Server=sqlserver,1433;Database=iBshopDb;User Id=sa;Password=iBshop@StrongPass2026!;TrustServerCertificate=True;MultipleActiveResultSets=True}"
       ConnectionStrings__DefaultConnection: "${DB_CONNECTION_STRING:-Server=sqlserver,1433;Database=iBshopDb;User Id=sa;Password=iBshop@StrongPass2026!;TrustServerCertificate=True;MultipleActiveResultSets=True}"
       ConnectionStrings__Redis: "${REDIS_CONNECTION_STRING:-redis:6379}"
@@ -78,6 +78,17 @@ services:
       Cms__AdminAuth__EnableHeaderFallback: "${ADMIN_ENABLE_HEADER_FALLBACK:-true}"
       CartCookie__SecurePolicy: "${COOKIE_SECURE_POLICY:-SameAsRequest}"
       CartCookie__SameSite: "${COOKIE_SAMESITE:-Lax}"
+      CartCookie__UseSessionCookie: "${CART_USE_SESSION_COOKIE:-true}"
+      Cms__IbSmart__BaseUrl: "${IBSMART_BASE_URL:-https://ibsmart.ir}"
+      Cms__IbSmart__EnableBackgroundSync: "${IBSMART_ENABLE_BACKGROUND_SYNC:-true}"
+      Cms__IbSmart__MarketSyncIntervalMinutes: "${IBSMART_MARKET_SYNC_INTERVAL_MINUTES:-5}"
+      Cms__RiskAssessment__UseSessionCookie: "${RISK_USE_SESSION_COOKIE:-true}"
+      Cms__RiskAssessment__VisitorSessionIdleMinutes: "${RISK_SESSION_IDLE_MINUTES:-60}"
+      Cms__RiskAssessment__RateLimit__Enabled: "${RISK_RATE_LIMIT_ENABLED:-true}"
+      Cms__RiskAssessment__RateLimit__StartAssessmentPermitLimit: "${RISK_START_PERMIT_LIMIT:-5}"
+      Cms__RiskAssessment__RateLimit__StartAssessmentWindowMinutes: "${RISK_START_WINDOW_MINUTES:-15}"
+      Cms__RiskAssessment__RateLimit__OtpChallengePermitLimit: "${RISK_OTP_PERMIT_LIMIT:-3}"
+      Cms__RiskAssessment__RateLimit__OtpChallengeWindowMinutes: "${RISK_OTP_WINDOW_MINUTES:-5}"
       Cms__OtpService__UseExternalProvider: "${OTP_USE_EXTERNAL_PROVIDER:-true}"
       Cms__OtpService__BaseUrl: "${OTP_SERVICE_BASE_URL:-https://services.ibshop.ir/infrastructure}"
       Cms__OtpService__RequireCaptcha: "${OTP_REQUIRE_CAPTCHA:-true}"
@@ -97,7 +108,7 @@ services:
   # 4. Public Web Portal (Angular 22 SSR on Node 22)
   # ===========================================================================
   web-portal:
-    image: ghcr.io/alishz66/ibshop-deploy/web-portal:${PORTAL_VERSION:-v0.1.17-20261127.1}
+    image: ghcr.io/alishz66/ibshop-deploy/web-portal:${PORTAL_VERSION:-v0.1.19-20261204.1}
     container_name: ibshop-web-portal
     restart: unless-stopped
     depends_on:
@@ -108,7 +119,7 @@ services:
       TZ: "Asia/Tehran"
       NG_ALLOWED_HOSTS: "${NG_ALLOWED_HOSTS:-*}"
       SSR_API_URL: "${SSR_API_URL:-http://cms-api:8080}"
-      IBSHOP_VERSION: "${PORTAL_VERSION:-v0.1.17-20261127.1}"
+      IBSHOP_VERSION: "${PORTAL_VERSION:-v0.1.19-20261204.1}"
     volumes:
       - ./config/portal-app-config.json:/app/dist/apps/web-portal/browser/app-config.json:ro
     networks:
@@ -118,7 +129,7 @@ services:
   # 5. CMS Admin Panel (Angular 22 SPA on Nginx Alpine)
   # ===========================================================================
   admin-panel:
-    image: ghcr.io/alishz66/ibshop-deploy/admin-panel:${ADMIN_VERSION:-v0.1.16-20261126.1}
+    image: ghcr.io/alishz66/ibshop-deploy/admin-panel:${ADMIN_VERSION:-v0.1.19-20261204.1}
     container_name: ibshop-admin-panel
     restart: unless-stopped
     depends_on:

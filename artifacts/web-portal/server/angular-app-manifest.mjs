@@ -56,6 +56,7 @@ export default {
   },
   {
     "renderMode": 0,
+    "redirectTo": "/services/credit",
     "route": "/services"
   },
   {
@@ -98,6 +99,10 @@ export default {
     "renderMode": 0,
     "redirectTo": "/services/otp",
     "route": "/services/otp-activation"
+  },
+  {
+    "renderMode": 0,
+    "route": "/services/*"
   },
   {
     "renderMode": 0,
@@ -185,8 +190,8 @@ export default {
 ],
   entryPointToBrowserMapping: undefined,
   assets: {
-    'index.csr.html': {size: 22151, hash: '90b5e4ea12975356f37ebb72f3e75f297ec1457644aa23b13155fa897427efdd', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
-    'index.server.html': {size: 1546, hash: 'de5cbccff3924b12fff1779cd32f304b3357f5f84a8b630e104ae0195946f4a8', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
-    'styles-N542FL2X.css': {size: 262530, hash: 'FY+mHAG3ff0', text: () => import('./assets-chunks/styles-N542FL2X_css.mjs').then(m => m.default)}
+    'index.csr.html': {size: 22194, hash: 'b2e55c8ae846722827cd6c8bbfbf49658aef2556f5ca8c254975d6a014774e8c', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
+    'index.server.html': {size: 1546, hash: '1cb92a67693f8e7cd820171c8c72462414c2ca156b8f1e1a64355f4a1288a6b3', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
+    'styles-MWHB7YYJ.css': {size: 274186, hash: 'kiP+4mYggSc', text: () => import('./assets-chunks/styles-MWHB7YYJ_css.mjs').then(m => m.default)}
   },
 };

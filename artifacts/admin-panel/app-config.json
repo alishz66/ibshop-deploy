@@ -1,8 +1,8 @@
 {
   "apiUrl": "/",
   "timeout": 30000,
-  "version": "v0.1.18-20261203.1",
-  "releaseDate": "2026-12-03 (1405/09/12)",
+  "version": "v0.1.19-20261204.1",
+  "releaseDate": "2026-12-04 (1405/09/13)",
   "environment": "Demo",
   "features": {
     "enableMockData": false,
